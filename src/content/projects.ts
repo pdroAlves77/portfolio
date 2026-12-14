@@ -26,7 +26,7 @@ export const projectDefinitions: readonly ProjectDefinition[] = [
     copy: {
       en: {
         title: 'Pet Scheduling', category: 'Frontend / Pet shop scheduling', status: 'Prototype · Local storage',
-        description: 'A bath appointment schedule for a pet shop. Pick a day, book a time and see which slots are already taken. The prototype saves appointments in the browser.',
+        description: 'A booking tool for pet baths. Pick a day, book a time and see which slots are already taken. The prototype saves appointments in the browser.',
         features: ['Appointment scheduling and form validation', 'Availability and conflict checks in the same browser', 'API, authentication and PostgreSQL persistence planned'],
         visualAlt: 'Illustrative concept of a pet shop scheduling dashboard', visualLabel: 'Interface concept · Planned migration stack',
       },
@@ -44,13 +44,13 @@ export const projectDefinitions: readonly ProjectDefinition[] = [
     copy: {
       en: {
         title: 'Payment Processing Platform', category: 'Backend / Financial systems', status: 'Planned project',
-        description: 'If a payment request arrives twice, how do you make sure the customer is charged only once? This planned Java and Spring Boot project explores that question with a simulated payment provider; it won’t process real money.',
+        description: 'If a payment request arrives twice, how do you make sure the customer is charged only once? The project uses Java, Spring Boot, and a simulated payment provider to test that scenario without moving real money.',
         features: ['Payment lifecycle, ledger and transactional consistency', 'Idempotent requests, concurrent operations and failure recovery', 'Verified webhooks, reconciliation and automated integration tests'],
         visualAlt: 'Illustrative architecture of a payment API, payment provider, ledger and webhook processing', visualLabel: 'Architecture concept · Planned capabilities',
       },
       'pt-BR': {
         title: 'Payment Processing Platform', category: 'Backend / Sistemas financeiros', status: 'Projeto planejado',
-        description: 'Se o mesmo pedido de pagamento chegar duas vezes, como garantir que o cliente só seja cobrado uma vez? Este projeto planejado em Java e Spring Boot explora essa questão com um provedor simulado, sem processar dinheiro real.',
+        description: 'Se o mesmo pedido de pagamento chegar duas vezes, como garantir que o cliente só seja cobrado uma vez? A ideia é testar esse cenário com Java e Spring Boot, usando um provedor de pagamentos simulado, sem movimentar dinheiro real.',
         features: ['Ciclo de pagamentos, livro-razão e consistência transacional', 'Requisições idempotentes, concorrência e recuperação de falhas', 'Webhooks verificados, conciliação e testes automatizados de integração'],
         visualAlt: 'Arquitetura ilustrativa de uma API de pagamentos, provedor, livro-razão e webhooks', visualLabel: 'Conceito de arquitetura · Funcionalidades planejadas',
       },
@@ -62,14 +62,14 @@ export const projectDefinitions: readonly ProjectDefinition[] = [
     copy: {
       en: {
         title: 'Enterprise AI Copilot', category: 'Applied AI / Enterprise integration', status: 'Planned project',
-        description: 'A planned AI assistant for operational teams, designed to connect company knowledge and business APIs, answer questions with sources and help with approved workflows.',
-        features: ['Document ingestion and retrieval with traceable source citations', 'Tool-connected agents with permission checks and human approval', 'Configurable customer integrations, evaluation and execution tracing'],
+        description: 'An AI assistant for operations teams. It would search internal documents, query APIs, cite its sources when answering questions, and help with authorized tasks.',
+        features: ['Document ingestion and retrieval with traceable source citations', 'Agents that use tools, check permissions, and ask for human approval.', 'Configurable customer integrations, evaluation and execution tracing'],
         visualAlt: 'Illustrative architecture of an enterprise AI assistant with document retrieval, API tools and human approval', visualLabel: 'Architecture concept · Planned capabilities',
       },
       'pt-BR': {
         title: 'Enterprise AI Copilot', category: 'IA aplicada / Integrações corporativas', status: 'Projeto planejado',
-        description: 'Assistente de IA planejado para equipes operacionais, com a proposta de conectar conhecimento corporativo e APIs de negócio, responder com fontes e auxiliar em fluxos autorizados.',
-        features: ['Ingestão e recuperação de documentos com citações rastreáveis', 'Agentes conectados a ferramentas, permissões e aprovação humana', 'Integrações configuráveis por cliente, avaliação e rastreabilidade das execuções'],
+        description: 'Assistente de IA para equipes operacionais. A ideia é consultar documentos internos e APIs, responder com fontes e ajudar em tarefas autorizadas.',
+        features: ['Ingestão e recuperação de documentos com citações rastreáveis', 'Agentes que usam ferramentas, verificam permissões e pedem aprovação humana.', 'Integrações configuráveis por cliente, avaliação e rastreabilidade das execuções'],
         visualAlt: 'Arquitetura ilustrativa de um assistente de IA com recuperação de documentos, APIs e aprovação humana', visualLabel: 'Conceito de arquitetura · Funcionalidades planejadas',
       },
     },

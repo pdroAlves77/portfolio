@@ -7,7 +7,7 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/pdroalves77/',
   company: 'Jump Label',
   professionalStack: ['JavaScript', 'TypeScript', 'React', 'Next.js', 'HTML', 'CSS', 'Node.js', 'Python', 'MongoDB', 'PostgreSQL', 'REST APIs', 'Git', 'Design System'],
-  environmentStack: ['AWS Glue', 'PySpark', 'Amazon S3', 'Amazon Redshift', 'RabbitMQ', 'Jenkins'],
+  environmentStack: ['PySpark', 'RabbitMQ', 'Jenkins'],
 } as const;
 
 interface ProfileCopy {
@@ -55,7 +55,7 @@ export const profileCopy = {
     experience: {
       client: 'Cliente / Claro',
       title: 'Desenvolvedor de Software',
-      summary: 'Trabalho em interfaces internas que ajudam equipes de telecom a encontrar notas com inconsistências e revisar as correções.',
+      summary: 'Trabalho em interfaces internas que ajudam equipes de telecom a encontrar notas fiscais com inconsistências e revisar as correções.',
       contributions: [
         'Desenvolvo filtros, tabelas, paginação e formulários para revisar e editar registros individualmente ou em lote.',
         'Integro as interfaces a APIs REST e trato validações, carregamento, estados vazios, erros e conflitos.',

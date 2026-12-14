@@ -55,8 +55,8 @@ test('locale catalogs have matching keys, labels and routes', () => {
 test('professional stack reflects the owner correction and separates environment exposure', () => {
   for (const tech of ['Python', 'MongoDB', 'PostgreSQL', 'Git']) assert.ok(profile.professionalStack.includes(tech));
   assert.ok(!profile.professionalStack.includes('MySQL'));
-  assert.ok(profile.environmentStack.includes('AWS Glue'));
-  assert.ok(!profile.professionalStack.includes('AWS Glue'));
+  assert.deepEqual(profile.environmentStack, ['PySpark', 'RabbitMQ', 'Jenkins']);
+  for (const tech of ['AWS Glue', 'Amazon S3', 'Amazon Redshift']) assert.ok(!profile.professionalStack.includes(tech));
   assert.equal(toolkit.flatMap(g => g.technologies).find(t => t.id === 'mysql').status, 'roadmap');
 });
 
