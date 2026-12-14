@@ -51,7 +51,7 @@ export const profileCopy = {
     role: 'Engenheiro de Software',
     location: 'Brasil · Remoto',
     description: 'Pedro Alves é engenheiro de software e desenvolve ferramentas para quem ordena, filtra e edita dados.',
-    introduction: 'Desenvolvo ferramentas pra quem passa o dia ordenando, filtrando e editando dados.',
+    introduction: 'Crio ferramentas pra deixar o dia de alguém um pouco mais fácil.',
     experience: {
       client: 'Cliente / Claro',
       title: 'Desenvolvedor de Software',

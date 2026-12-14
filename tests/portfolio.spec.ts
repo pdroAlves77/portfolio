@@ -34,11 +34,13 @@ test('layout avoids horizontal overflow', async ({ page }) => {
 });
 
 
-test('switch language preserves the section and translates experience and projects', async ({ page }) => {
-  await page.goto('/en#experience');
+test('switch language preserves the query and section and translates experience and projects', async ({ page }) => {
+  await page.goto('/en?ref=portfolio#experience');
+  await expect(page.getByRole('banner')).toHaveAttribute('data-active-section', 'experience');
   await page.getByRole('link', { name: 'Português (Brasil)', exact: true }).click();
-  await expect(page).toHaveURL(/\/pt-BR#experience$/);
+  await expect(page).toHaveURL('/pt-BR?ref=portfolio#experience');
   await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
+  await expect(page.getByRole('banner')).toHaveAttribute('data-active-section', 'experience');
   await expect(page.getByRole('heading', { name: 'Experiência.', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Projetos em destaque.' })).toBeVisible();
   await expect(page.getByText('Projeto planejado', { exact: true })).toHaveCount(2);
@@ -47,6 +49,7 @@ test('switch language preserves the section and translates experience and projec
   await page.getByRole('tab', { name: 'IA e automação', exact: true }).click();
   await expect(page.getByRole('tabpanel').getByRole('heading')).toHaveText('IA e automação');
   await page.getByRole('link', { name: 'English', exact: true }).click();
+  await expect(page).toHaveURL('/en?ref=portfolio#experience');
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 });
 

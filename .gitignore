@@ -1,6 +1,9 @@
 # Dependencies
 node_modules/
 
+# Local documentation
+/docs/
+
 # Next.js
 .next/
 out/
@@ -14,6 +17,7 @@ next-env.d.ts
 *.tsbuildinfo
 
 # Tests and coverage
+.playwright-browsers/
 playwright-report/
 test-results/
 coverage/

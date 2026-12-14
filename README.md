@@ -22,7 +22,7 @@ Open [localhost:3000](http://localhost:3000). The root redirects to `/en`; the B
 - [Profile and experience](src/content/profile.ts), [projects](src/content/projects.ts), and [translations](src/content/translations.ts) live in `src/content/`.
 - [Toolkit](src/content/toolkit.json) distinguishes tools used in practice from topics on my learning roadmap.
 - Project visuals are in [public/projects](public/projects). Update the image label and alt text when replacing an illustration with a real screenshot.
-- See [architecture](docs/ARCHITECTURE.md), [project scope](docs/PROJECTS.md), and [brand assets](docs/BRANDS.md) for details. `npm run assets:sync` is optional; the site uses local assets.
+- The site uses [local brand assets](public/brands). Running `npm run assets:sync` is optional.
 
 ## Checks
 
@@ -33,7 +33,7 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-`npm run check` runs lint, type checking, unit tests, and the production build. Playwright covers navigation, responsive layouts, and the language switch. See [validation notes](docs/VALIDATION.md).
+`npm run check` runs lint, type checking, unit tests, and the production build. Playwright covers navigation, responsive layouts, and the language switch.
 
 ## Deployment
 

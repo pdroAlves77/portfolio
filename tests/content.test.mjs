@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 import { getProjects, projectDefinitions } from '../src/content/projects.ts';
@@ -10,7 +10,9 @@ import { locales, localePath, isLocale } from '../src/lib/i18n.ts';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const toolkit = JSON.parse(readFileSync(join(root, 'src/content/toolkit.json'), 'utf8'));
-const assetExists = (asset) => asset && existsSync(join(root, 'public', asset.slice(1)));
+// Compare exact URL paths even on case-insensitive filesystems.
+const publicAssets = new Set(readdirSync(join(root, 'public'), { recursive: true })
+  .map(path => '/' + path.replaceAll('\\', '/')));
 
 test('toolkit keeps the five approved categories and 31 unique technologies', () => {
   assert.deepEqual(toolkit.map(group => group.title), ['Frontend', 'Backend', 'Databases', 'Cloud & DevOps', 'AI & Automation']);
@@ -22,7 +24,7 @@ test('toolkit keeps the five approved categories and 31 unique technologies', ()
 test('all technology marks resolve to a local asset or documented fallback', () => {
   for (const group of toolkit) for (const technology of group.technologies) {
     assert.match(technology.icon, /^\/brands\/[a-z0-9-]+\.svg$/);
-    assert.ok(assetExists(technology.icon) || assetExists(technology.fallback), technology.name);
+    assert.ok(publicAssets.has(technology.icon) || publicAssets.has(technology.fallback), technology.name);
     assert.ok(['practiced', 'roadmap'].includes(technology.status));
   }
 });
@@ -33,7 +35,7 @@ test('three selected projects have localized content, local concept visuals and 
   for (const locale of locales) {
     const projects = getProjects(locale);
     assert.equal(projects.length, 3);
-    assert.ok(projects.every(p => assetExists(p.visual)));
+    for (const project of projects) assert.ok(publicAssets.has(project.visual), project.visual);
     assert.ok(projects.every(p => /concept|conceito/i.test(p.visualLabel)));
     assert.ok(projects.filter(p => p.stage === 'planned').every(p => !p.repository));
   }
