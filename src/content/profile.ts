@@ -31,7 +31,7 @@ export const profileCopy = {
     role: 'Software Engineer',
     location: 'Brazil · Remote',
     description: 'Pedro Alves is a software engineer who builds tools for people sorting, filtering and editing data.',
-    introduction: 'I build tools for people who spend their day sorting, filtering, and editing data.',
+    introduction: 'I build things that make someone’s day a little easier.',
     experience: {
       client: 'Client / Claro',
       title: 'Software Developer',
