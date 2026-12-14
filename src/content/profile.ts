@@ -15,8 +15,6 @@ interface ProfileCopy {
   location: string;
   description: string;
   introduction: string;
-  aboutHeading: string;
-  about: readonly string[];
   experience: {
     client: string;
     title: string;
@@ -34,11 +32,6 @@ export const profileCopy = {
     location: 'Brazil · Remote',
     description: 'Pedro Alves is a software engineer who builds tools for people sorting, filtering and editing data.',
     introduction: 'I build tools for people who spend their day sorting, filtering, and editing data.',
-    aboutHeading: 'When a screen talks to an API.',
-    about: [
-      'I like working on what happens after someone clicks Save. Did the change go through? Which records were updated? What should the person do if something went wrong? Those are the details I think about when a screen talks to an API.',
-      'In my own projects, I’m going deeper into what happens on the other side of that request.',
-    ],
     experience: {
       client: 'Client / Claro',
       title: 'Software Developer',
@@ -59,11 +52,6 @@ export const profileCopy = {
     location: 'Brasil · Remoto',
     description: 'Pedro Alves é engenheiro de software e desenvolve ferramentas para quem ordena, filtra e edita dados.',
     introduction: 'Desenvolvo ferramentas pra quem passa o dia ordenando, filtrando e editando dados.',
-    aboutHeading: 'Quando uma tela conversa com uma API.',
-    about: [
-      'Gosto de trabalhar no que acontece depois que alguém clica em Salvar. A alteração foi feita? Quais registros mudaram? O que a pessoa pode fazer se der erro? É nisso que penso quando uma tela conversa com uma API.',
-      'Nos meus projetos pessoais, estou estudando o que acontece do outro lado dessa requisição.',
-    ],
     experience: {
       client: 'Cliente / Claro',
       title: 'Desenvolvedor de Software',

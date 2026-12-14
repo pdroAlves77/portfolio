@@ -16,13 +16,16 @@ export function InteractiveHeader({ brand, languageSwitcher, links, contactLabel
     const sections = ['home', ...links.map(link => link.id), 'contact']
       .map(id => document.getElementById(id))
       .filter((section): section is HTMLElement => section !== null);
-    const observer = new IntersectionObserver(() => {
-      // The upper part of the viewport determines the current section, including
-      // when an anchor leaves room for the sticky header.
-      const line = window.innerHeight * 0.35;
-      const current = sections.filter(section => section.getBoundingClientRect().top <= line).at(-1);
+    const observer = new IntersectionObserver(([{ rootBounds }]) => {
+      if (!rootBounds) return;
+      // The short footer may never reach the top of the observation area.
+      // Keep it active near the end, including a small scroll up to reveal the header.
+      const current = sections.findLast(section => {
+        const { top, bottom } = section.getBoundingClientRect();
+        return top < rootBounds.top || (section.id === 'contact' && bottom <= rootBounds.bottom);
+      });
       setActive(current?.id ?? 'home');
-    }, { rootMargin: '-35% 0px -64% 0px', threshold: 0 });
+    }, { rootMargin: '-35% 0px 5%', threshold: [0, 1] });
     sections.forEach(section => observer.observe(section));
     return () => observer.disconnect();
   }, [links]);

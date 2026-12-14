@@ -7,7 +7,7 @@ export function Experience({ locale }: { locale: Locale }) {
   const experience = profileCopy[locale].experience;
   const t = messages[locale];
   return <section className="shell section" id="experience" aria-labelledby="experience-heading">
-    <SectionHeading id="experience-heading" index="03" label={t.experienceLabel}>{t.experienceTitle}</SectionHeading>
+    <SectionHeading id="experience-heading" index="02" label={t.experienceLabel}>{t.experienceTitle}</SectionHeading>
     <article className="experience-grid">
       <div><h3>{profile.company}</h3><p className="eyebrow">{experience.client}</p></div>
       <div>

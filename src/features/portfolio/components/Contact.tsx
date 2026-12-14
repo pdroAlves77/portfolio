@@ -22,5 +22,11 @@ export function Contact({ locale }: { locale: Locale }) {
     { label: 'LinkedIn', description: profile.handle, icon: '/brands/linkedin.svg', href: profile.linkedin },
     { label: 'GitHub', description: profile.handle, icon: '/brands/github-white.svg', href: profile.github },
   ];
-  return <footer id="contact" className="contact-section" aria-labelledby="contact-heading"><div className="shell section contact-inner"><p className="eyebrow">05 / {t.contact}</p><h2 id="contact-heading">{t.contactTitle[0]}<br />{t.contactTitle[1]}</h2><p className="contact-intro">{t.contactIntro}</p><div className="contact-list">{contacts.map(item => <ContactRow key={item.label} item={item} />)}</div><div className="footer-bottom"><span>© {new Date().getFullYear()} {profile.name} / {profile.handle}</span><a href="#home">{t.backToTop} <Arrow direction="up" /></a></div></div></footer>;
+  return <footer id="contact" className="contact-section" aria-labelledby="contact-heading">
+    <div className="shell section contact-inner">
+      <h2 id="contact-heading" className="eyebrow"><span aria-hidden="true">04 / </span>{t.contact}</h2>
+      <div className="contact-list">{contacts.map(item => <ContactRow key={item.label} item={item} />)}</div>
+      <div className="footer-bottom"><span>© {new Date().getFullYear()} {profile.name} / {profile.handle}</span><a href="#home">{t.backToTop} <Arrow direction="up" /></a></div>
+    </div>
+  </footer>;
 }

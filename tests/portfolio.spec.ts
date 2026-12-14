@@ -69,14 +69,44 @@ for (const locale of ['en', 'pt-BR']) {
     await expect(header).toHaveClass(/site-header-hidden/);
     await page.evaluate(() => window.scrollBy(0, -50));
     await expect(header).not.toHaveClass(/site-header-hidden/);
-    await nav.locator('a[href="#about"]').click();
-    await expect(page).toHaveURL(/#about$/);
-    await expect(nav.locator('a[href="#about"]')).toHaveAttribute('aria-current', 'location');
+    await expect(page.locator('#about, a[href="#about"]')).toHaveCount(0);
+    for (const id of ['work', 'experience', 'stack']) {
+      const link = nav.locator(`a[href="#${id}"]`);
+      await link.focus();
+      await link.click();
+      await expect(page).toHaveURL(`/${locale}#${id}`);
+      await expect(link).toHaveAttribute('aria-current', 'location');
+      await expect(page.locator(`#${id}-heading`)).toBeInViewport();
+    }
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
     await expect(header).toHaveClass(/site-header-hidden/);
+    await expect(header.locator('a[href="#contact"]:visible')).toHaveAttribute('aria-current', 'location');
     await header.locator('.brand').focus();
     await expect(header.locator('.brand')).toBeInViewport();
     await page.evaluate(() => window.scrollTo(0, 0));
     await expect(header).not.toHaveClass(/site-header-hidden/);
+  });
+
+  test(`contact navigation and accessible links in ${locale}`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(`/${locale}`);
+    const name = locale === 'en' ? 'Contact' : 'Contato';
+    const header = page.getByRole('banner');
+    await expect(header).toHaveAttribute('data-active-section', 'home');
+    await header.getByRole('link', { name, exact: true }).click();
+    await expect(page).toHaveURL(`/${locale}#contact`);
+    const footer = page.getByRole('contentinfo', { name, exact: true });
+    await expect(footer.getByRole('heading', { level: 2, name, exact: true })).toBeInViewport();
+    await expect(footer.getByRole('link', { name: /LinkedIn/ })).toHaveAttribute('href', 'https://www.linkedin.com/in/pdroalves77/');
+    await expect(footer.getByRole('link', { name: /GitHub/ })).toHaveAttribute('href', 'https://github.com/pdroAlves77');
+    if (await footer.locator('a[href^="mailto:"]').count()) {
+      const email = footer.getByRole('link', { name: locale === 'en' ? /^Email / : /^E-mail / });
+      await expect(email).toHaveAttribute('href', `mailto:${await email.locator('.contact-detail').textContent()}`);
+    } else {
+      await expect(footer.locator('.contact-unconfigured')).toBeVisible();
+    }
+    await footer.getByRole('link', { name: locale === 'en' ? 'Back to top' : 'Voltar ao topo' }).click();
+    await expect(page).toHaveURL(`/${locale}#home`);
+    await expect(header).toHaveAttribute('data-active-section', 'home');
   });
 }
