@@ -1,0 +1,65 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
+import { getProjects, projectDefinitions } from '../src/content/projects.ts';
+import { profile, profileCopy } from '../src/content/profile.ts';
+import { messages } from '../src/content/translations.ts';
+import { locales, localePath, isLocale } from '../src/lib/i18n.ts';
+
+const root = fileURLToPath(new URL('../', import.meta.url));
+const toolkit = JSON.parse(readFileSync(join(root, 'src/content/toolkit.json'), 'utf8'));
+const assetExists = (asset) => asset && existsSync(join(root, 'public', asset.slice(1)));
+
+test('toolkit keeps the five approved categories and 31 unique technologies', () => {
+  assert.deepEqual(toolkit.map(group => group.title), ['Frontend', 'Backend', 'Databases', 'Cloud & DevOps', 'AI & Automation']);
+  const ids = toolkit.flatMap(group => group.technologies.map(technology => technology.id));
+  assert.equal(ids.length, 31);
+  assert.equal(new Set(ids).size, ids.length);
+});
+
+test('all technology marks resolve to a local asset or documented fallback', () => {
+  for (const group of toolkit) for (const technology of group.technologies) {
+    assert.match(technology.icon, /^\/brands\/[a-z0-9-]+\.svg$/);
+    assert.ok(assetExists(technology.icon) || assetExists(technology.fallback), technology.name);
+    assert.ok(['practiced', 'roadmap'].includes(technology.status));
+  }
+});
+
+test('three selected projects have localized content, local concept visuals and honest stages', () => {
+  assert.deepEqual(projectDefinitions.map(p => p.slug), ['pet-scheduling', 'payment-processing', 'enterprise-ai-copilot']);
+  assert.deepEqual(projectDefinitions.map(p => p.stage), ['mvp', 'planned', 'planned']);
+  for (const locale of locales) {
+    const projects = getProjects(locale);
+    assert.equal(projects.length, 3);
+    assert.ok(projects.every(p => assetExists(p.visual)));
+    assert.ok(projects.every(p => /concept|conceito/i.test(p.visualLabel)));
+    assert.ok(projects.filter(p => p.stage === 'planned').every(p => !p.repository));
+  }
+});
+
+test('locale catalogs have matching keys, labels and routes', () => {
+  assert.deepEqual(Object.keys(messages.en).sort(), Object.keys(messages['pt-BR']).sort());
+  assert.equal(messages.en.nav.length, messages['pt-BR'].nav.length);
+  assert.equal(localePath('en'), '/en');
+  assert.equal(localePath('pt-BR'), '/pt-BR');
+  assert.equal(isLocale('pt-BR'), true);
+  assert.equal(isLocale('es'), false);
+  assert.equal(profileCopy.en.experience.contributions.length, profileCopy['pt-BR'].experience.contributions.length);
+  assert.equal(getProjects('pt-BR')[1].status, 'Projeto planejado');
+});
+
+test('professional stack reflects the owner correction and separates environment exposure', () => {
+  for (const tech of ['Python', 'MongoDB', 'PostgreSQL', 'Git']) assert.ok(profile.professionalStack.includes(tech));
+  assert.ok(!profile.professionalStack.includes('MySQL'));
+  assert.ok(profile.environmentStack.includes('AWS Glue'));
+  assert.ok(!profile.professionalStack.includes('AWS Glue'));
+  assert.equal(toolkit.flatMap(g => g.technologies).find(t => t.id === 'mysql').status, 'roadmap');
+});
+
+test('profile preserves the approved identity and public profile URLs', () => {
+  assert.equal(profile.handle, 'pdroalves77');
+  assert.equal(new URL(profile.github).hostname, 'github.com');
+  assert.equal(new URL(profile.linkedin).hostname, 'www.linkedin.com');
+});
