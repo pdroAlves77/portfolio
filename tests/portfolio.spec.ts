@@ -81,7 +81,7 @@ for (const locale of ['en', 'pt-BR']) {
     await expect(card.getByRole('list', { name: pt ? 'Demo pública' : 'Public demo' }).getByRole('listitem')).toHaveText(['React', 'TypeScript']);
     const backend = card.getByRole('list', { name: pt ? /Backend local/ : /Local backend/ });
     await expect(backend.getByRole('listitem')).toHaveText(['Java 21', 'Spring Boot', 'PostgreSQL', 'Docker']);
-    const image = card.getByRole('img', { name: pt ? /26,50/ : /26\.50/ });
+    const image = card.getByRole('img', { name: pt ? /Painel de cobranças/ : /Charge dashboard/ });
     await image.scrollIntoViewIfNeeded();
     await expect.poll(() => image.evaluate(img => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
     const layout = await card.evaluate(article => {
