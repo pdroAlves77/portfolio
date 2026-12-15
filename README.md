@@ -2,41 +2,38 @@
 
 [English](https://portfolio-tau-two-xx9jy0iqnr.vercel.app/en) · [Português do Brasil](https://portfolio-tau-two-xx9jy0iqnr.vercel.app/pt-BR)
 
-My software engineering portfolio, built with Next.js, React, and TypeScript. It covers the work I do on interfaces for reviewing and editing data, the projects I can show, and what I’m building next.
+My portfolio as a software developer. It brings together the interfaces I build for reviewing and editing data at work and the projects I use to practice backend development. Built with Next.js, React, and TypeScript.
 
-Mundo Pet is a working appointment prototype that stores bookings in the same browser. Enterprise AI Copilot is a planned project shown with a concept illustration.
+## Projects
 
-Billing System’s local Spring Boot API runs on Java 21. Docker Compose starts PostgreSQL for the API. The public React and TypeScript demo runs independently of both. It saves mock charges in the browser and simulates payments without moving real money. The next step is to test duplicate Pix webhook notifications in the Asaas sandbox.
+- **[Mundo Pet](https://github.com/pdroAlves77/agendamento-pet):** a pet shop booking prototype that checks for conflicting appointments and saves bookings in the browser.
+- **[Billing System](https://github.com/pdroAlves77/billing-system):** a charge tracking project with a local Java 21, Spring Boot, and PostgreSQL backend. The [public demo](https://billing-system-demo-xi.vercel.app/) runs separately in the browser and uses simulated charges.
+- **Enterprise AI Copilot:** a planned assistant for searching internal documents and answering questions with sources. The portfolio shows a concept, not a live demo.
 
 ## Run locally
 
 Requires Node.js 22.16+ and npm.
 
-```sh
+```bash
 npm ci
 npm run dev
 ```
 
-Open [localhost:3000](http://localhost:3000). The root redirects to `/en`; the Brazilian Portuguese version is at `/pt-BR`.
+Open [localhost:3000](http://localhost:3000). The site opens in English by default; Brazilian Portuguese is at `/pt-BR`.
 
-## Update the site
+## Check changes
 
-- [Profile and experience](src/content/profile.ts), [projects](src/content/projects.ts), and [translations](src/content/translations.ts) live in `src/content/`.
-- [Toolkit](src/content/toolkit.json) distinguishes tools used in practice from topics on my learning roadmap.
-- Project visuals are in [public/projects](public/projects). Update the image label and alt text when replacing an illustration with a real screenshot.
-- The site uses [local brand assets](public/brands). Running `npm run assets:sync` is optional.
-
-## Checks
-
-```sh
+```bash
 npm run assets:check
 npm run check
 npx playwright install chromium
 npm run test:e2e
 ```
 
-`npm run check` runs lint, type checking, unit tests, and the production build. Playwright covers navigation, responsive layouts, and the language switch.
+`npm run check` runs linting, type checking, unit tests, and the production build. Playwright covers navigation, responsive layouts, and language switching.
 
-## Deployment
+## Content and deployment
 
-The `main` branch deploys to Vercel using the Next.js preset. No database or API keys are required. See [`.env.example`](.env.example) for the public contact address, canonical site URL, and indexing switch. The public email is optional; the indexing switch does not restrict who can open the site.
+Edit profile, project, and translation content in [`src/content/`](src/content/). Project images live in [`public/projects/`](public/projects/).
+
+The `main` branch deploys to Vercel. The portfolio itself needs no database or API keys. See [`.env.example`](.env.example) for optional site settings.
