@@ -16,6 +16,9 @@ export interface Messages {
   workTitle: string;
   index: string;
   source: string;
+  openDemo: string;
+  demoStack: string;
+  localBackend: string;
   projectStack: string;
   experienceLabel: string;
   experienceTitle: string;
@@ -37,6 +40,7 @@ export const messages = {
     heroKicker: 'Software Engineer / Brazil', explore: 'Explore my work', interestsLabel: 'Areas of interest',
     interests: ['Software engineering', 'Backend & architecture', 'Applied AI'],
     workLabel: 'Personal projects', workTitle: 'Selected work.', index: 'Index', source: 'Source code', projectStack: 'Project stack',
+    openDemo: 'Open demo', demoStack: 'Demo', localBackend: 'Local backend · Separate from the demo',
     experienceLabel: 'Professional background', experienceTitle: 'Experience.',
     toolkitLabel: 'Stack & technologies', toolkitTitle: 'Technical toolkit.', toolkitIntro: 'Includes tools I’m learning.', technologyCategories: 'Technology categories',
     groups: { frontend: 'Frontend', backend: 'Backend', databases: 'Databases', cloud: 'Cloud & DevOps', ai: 'AI & Automation' },
@@ -49,6 +53,7 @@ export const messages = {
     heroKicker: 'Engenheiro de Software / Brasil', explore: 'Conheça meus projetos', interestsLabel: 'Áreas de interesse',
     interests: ['Engenharia de software', 'Backend e arquitetura', 'IA aplicada'],
     workLabel: 'Projetos pessoais', workTitle: 'Projetos em destaque.', index: 'Índice', source: 'Código-fonte', projectStack: 'Stack do projeto',
+    openDemo: 'Abrir demo', demoStack: 'Demo', localBackend: 'Backend local · Separado da demo',
     experienceLabel: 'Trajetória profissional', experienceTitle: 'Experiência.',
     toolkitLabel: 'Stack e tecnologias', toolkitTitle: 'Stack tecnológica.', toolkitIntro: 'Inclui ferramentas que estou estudando.', technologyCategories: 'Categorias de tecnologias',
     groups: { frontend: 'Frontend', backend: 'Backend', databases: 'Bancos de dados', cloud: 'Cloud & DevOps', ai: 'IA e automação' },

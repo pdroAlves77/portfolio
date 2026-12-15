@@ -74,6 +74,8 @@ h1, h2, h3 { line-height: 1.02; color: var(--ink); font-weight: 800; }
 .project-visual-dark figcaption { color: #fff; }
 .project-copy > p { color: var(--text); line-height: 1.65; }
 .project-copy .project-status { font: 600 11px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 10px; color: var(--ink); }
+.project-stack-label { margin-top: 18px; }
+.project-stack-label + .tag-list { margin-top: 7px; }
 .feature-list, .tag-list, .technology-grid { list-style: none; padding: 0; margin: 0; }
 .feature-list { margin-top: 19px; }
 .feature-list li { color: var(--text); border-top: 1px solid #d0d0d0; padding: 8px 0; font-size: 13px; }

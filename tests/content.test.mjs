@@ -29,15 +29,30 @@ test('all technology marks resolve to a local asset or documented fallback', () 
   }
 });
 
-test('three selected projects have localized content, local concept visuals and honest stages', () => {
-  assert.deepEqual(projectDefinitions.map(p => p.slug), ['pet-scheduling', 'payment-processing', 'enterprise-ai-copilot']);
-  assert.deepEqual(projectDefinitions.map(p => p.stage), ['mvp', 'planned', 'planned']);
+test('selected projects have localized content, local visuals and honest stages', () => {
+  assert.deepEqual(projectDefinitions.map(p => p.slug), ['pet-scheduling', 'payment-processing', 'enterprise-ai-copilot', 'billing-system']);
+  assert.deepEqual(projectDefinitions.map(p => p.stage), ['mvp', 'planned', 'planned', 'demo']);
   for (const locale of locales) {
     const projects = getProjects(locale);
-    assert.equal(projects.length, 3);
+    assert.equal(projects.length, 4);
     for (const project of projects) assert.ok(publicAssets.has(project.visual), project.visual);
-    assert.ok(projects.every(p => /concept|conceito/i.test(p.visualLabel)));
+    assert.ok(projects.filter(p => p.stage !== 'demo').every(p => /concept|conceito/i.test(p.visualLabel)));
     assert.ok(projects.filter(p => p.stage === 'planned').every(p => !p.repository));
+  }
+});
+
+test('Billing System uses localized screenshots and keeps the demo separate from the local backend', () => {
+  for (const locale of locales) {
+    const billing = getProjects(locale).find(project => project.slug === 'billing-system');
+    const pt = locale === 'pt-BR';
+    assert.equal(billing.status, pt ? 'Demo · Em desenvolvimento' : 'Demo · In development');
+    assert.deepEqual(billing.stack, ['React', 'TypeScript']);
+    assert.deepEqual(billing.localBackendStack, ['Java 21', 'Spring Boot', 'PostgreSQL']);
+    assert.equal(billing.demoUrl, 'https://billing-system-demo-xi.vercel.app');
+    assert.equal(billing.repository, undefined);
+    assert.equal(billing.visual, pt ? '/projects/billing-system-pt.png' : '/projects/billing-system.png');
+    assert.match(billing.visualLabel, pt ? /captura/i : /screenshot/i);
+    assert.ok(billing.visualAlt.includes(pt ? 'R$ 26,50' : 'BRL 26.50'));
   }
 });
 

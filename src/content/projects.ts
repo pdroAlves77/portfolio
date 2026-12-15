@@ -5,19 +5,24 @@ interface ProjectCopy {
   category: string;
   status: string;
   description: string;
-  features: readonly string[];
+  features?: readonly string[];
   visualAlt: string;
   visualLabel: string;
 }
 interface ProjectDefinition {
   slug: string;
-  stage: 'mvp' | 'planned';
+  stage: 'mvp' | 'planned' | 'demo';
   stack: readonly string[];
+  localBackendStack?: readonly string[];
   visual: string;
+  demoUrl?: string;
   repository?: string;
   copy: Record<Locale, ProjectCopy>;
 }
 export type Project = Omit<ProjectDefinition, 'copy'> & ProjectCopy;
+
+// Enable only after the owner confirms the history cleanup and signed-out access.
+const billingSourceApproved = false;
 
 export const projectDefinitions: readonly ProjectDefinition[] = [
   {
@@ -74,12 +79,33 @@ export const projectDefinitions: readonly ProjectDefinition[] = [
       },
     },
   },
+  {
+    slug: 'billing-system', stage: 'demo', stack: ['React', 'TypeScript'],
+    localBackendStack: ['Java 21', 'Spring Boot', 'PostgreSQL'],
+    visual: '/projects/billing-system.png',
+    demoUrl: 'https://billing-system-demo-xi.vercel.app',
+    repository: billingSourceApproved ? 'https://github.com/pdroAlves77/billing-system' : undefined,
+    copy: {
+      en: {
+        title: 'Billing System', category: 'Frontend / Billing', status: 'Demo · In development',
+        description: 'Create a charge, set a due date, and track its payment status. This demo stores data in your browser and doesn’t move real money. I’m working on backend persistence and plan to test Pix payment confirmations via webhooks in the Asaas sandbox before integrating live payments.',
+        visualAlt: 'One-time charge form and summary showing a simulated BRL 26.50 charge marked as pending.',
+        visualLabel: 'Demo screenshot · Simulated charge',
+      },
+      'pt-BR': {
+        title: 'Billing System', category: 'Frontend / Cobranças', status: 'Demo · Em desenvolvimento',
+        description: 'Crie uma cobrança, escolha o vencimento e acompanhe o status do pagamento. Nesta demo, os dados ficam no navegador e nenhum dinheiro é movimentado. Estou trabalhando na persistência pelo backend e quero testar a confirmação de Pix por webhook no sandbox do Asaas antes de integrar pagamentos reais.',
+        visualAlt: 'Formulário de cobrança avulsa e resumo de uma cobrança fictícia de R$ 26,50 com status pendente.',
+        visualLabel: 'Captura da demo · Cobrança fictícia',
+      },
+    },
+  },
 ];
 
 export function getProjects(locale: Locale): readonly Project[] {
   return projectDefinitions.map(({ copy, ...project }) => ({
     ...project,
     ...copy[locale],
-    visual: locale === 'pt-BR' ? project.visual.replace(/\.svg$/, '-pt.svg') : project.visual,
+    visual: locale === 'pt-BR' ? project.visual.replace(/(\.[^.]+)$/, '-pt$1') : project.visual,
   }));
 }

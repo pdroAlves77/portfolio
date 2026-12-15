@@ -4,6 +4,15 @@ import type { Locale } from '@/lib/i18n';
 import type { Project } from '@/content/projects';
 import { ExternalLink } from '@/components/ui/ExternalLink';
 
+function ProjectStack({ label, technologies, showLabel = false }: {
+  label: string; technologies: readonly string[]; showLabel?: boolean;
+}) {
+  return <>
+    {showLabel && <h4 className="eyebrow project-stack-label">{label}</h4>}
+    <ul className="tag-list" aria-label={label}>{technologies.map(tech => <li key={tech}>{tech}</li>)}</ul>
+  </>;
+}
+
 export function ProjectCard({ project, index, locale }: { project: Project; index: number; locale: Locale }) {
   const t = messages[locale];
   return <article className="project" aria-labelledby={`project-${project.slug}`}>
@@ -14,8 +23,10 @@ export function ProjectCard({ project, index, locale }: { project: Project; inde
         <figcaption>{project.visualLabel}</figcaption>
       </figure>
       <div className="project-copy"><p className="project-status">{project.status}</p><p>{project.description}</p>
-        <ul className="feature-list">{project.features.map(feature => <li key={feature}>{feature}</li>)}</ul>
-        <ul className="tag-list" aria-label={t.projectStack}>{project.stack.map(tech => <li key={tech}>{tech}</li>)}</ul>
+        {project.features && <ul className="feature-list">{project.features.map(feature => <li key={feature}>{feature}</li>)}</ul>}
+        <ProjectStack technologies={project.stack} label={project.demoUrl ? t.demoStack : t.projectStack} showLabel={!!project.demoUrl} />
+        {project.localBackendStack && <ProjectStack technologies={project.localBackendStack} label={t.localBackend} showLabel />}
+        {project.demoUrl && <ExternalLink href={project.demoUrl} className="button">{t.openDemo}</ExternalLink>}
         {project.repository && <ExternalLink href={project.repository}>{t.source}</ExternalLink>}
       </div>
     </div>

@@ -59,6 +59,25 @@ test('Portuguese mobile layout avoids horizontal overflow', async ({ page }) => 
 });
 
 for (const locale of ['en', 'pt-BR']) {
+  test(`Billing System shows the demo and keeps the source link hidden in ${locale}`, async ({ page }) => {
+    await page.goto(`/${locale}`);
+    const pt = locale === 'pt-BR';
+    const card = page.getByRole('article', { name: 'Billing System.', exact: true });
+    await expect(card).toHaveCount(1);
+    await expect(card.getByText(pt ? 'Demo · Em desenvolvimento' : 'Demo · In development', { exact: true })).toBeVisible();
+    await expect(card.getByRole('list', { name: 'Demo', exact: true }).getByRole('listitem')).toHaveText(['React', 'TypeScript']);
+    const backend = card.getByRole('list', { name: pt ? /Backend local/ : /Local backend/ });
+    await expect(backend.getByRole('listitem')).toHaveText(['Java 21', 'Spring Boot', 'PostgreSQL']);
+    const image = card.getByRole('img', { name: pt ? /26,50/ : /26\.50/ });
+    await image.scrollIntoViewIfNeeded();
+    await expect.poll(() => image.evaluate(img => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+    const demo = card.getByRole('link', { name: pt ? 'Abrir demo' : 'Open demo', exact: true });
+    await expect(demo).toBeVisible();
+    await expect(demo).toHaveAttribute('href', 'https://billing-system-demo-xi.vercel.app');
+    await expect(card.locator('a')).toHaveCount(1);
+    await expect(page.locator('a[href*="github.com/pdroAlves77/billing-system"]')).toHaveCount(0);
+  });
+
   test(`header tracks scroll and anchor navigation in ${locale}`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto(`/${locale}`);
