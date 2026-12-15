@@ -27,7 +27,7 @@ export function ProjectCard({ project, index, locale }: { project: Project; inde
         {project.localBackendStack && <ProjectStack technologies={project.localBackendStack} label={t.localBackend} showLabel />}
         <ProjectStack technologies={project.stack} label={project.demoUrl ? t.demoStack : t.projectStack} showLabel={!!project.demoUrl} />
         {(project.demoUrl || project.repository) && <div className="project-actions">
-          {project.demoUrl && <ExternalLink href={project.demoUrl} className="button">{t.openDemo}</ExternalLink>}
+          {project.demoUrl && <ExternalLink href={project.demoUrl}>{t.openDemo}</ExternalLink>}
           {project.repository && <ExternalLink href={project.repository}>{t.source}</ExternalLink>}
         </div>}
       </div>

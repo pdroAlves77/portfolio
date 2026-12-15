@@ -93,7 +93,7 @@ for (const locale of ['en', 'pt-BR']) {
     else expect(layout.topGap).toBeLessThan(1);
     const demo = card.getByRole('link', { name: pt ? 'Abrir demo' : 'Open demo', exact: true });
     await expect(demo).toBeVisible();
-    await expect(demo).toHaveClass('button');
+    await expect(demo).toHaveClass('text-link');
     await expect(demo).toHaveAttribute('href', 'https://billing-system-demo-xi.vercel.app/');
     const source = card.getByRole('link', { name: pt ? 'Código-fonte' : 'Source code', exact: true });
     await expect(source).toBeVisible();
