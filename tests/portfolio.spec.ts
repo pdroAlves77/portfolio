@@ -4,9 +4,9 @@ test('home renders the approved identity, projects and contacts', async ({ page 
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Pedro\s*Alves/i);
   await expect(page.getByRole('heading', { name: 'Pet Scheduling.' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Payment Processing Platform.' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Billing System.' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Enterprise AI Copilot.' })).toBeVisible();
-  await expect(page.getByText('Planned project', { exact: true })).toHaveCount(2);
+  await expect(page.getByText('Planned project', { exact: true })).toHaveCount(1);
   await expect(page.getByText('Poly Radar')).toHaveCount(0);
   await expect(page.locator('#contact').getByRole('link', { name: /LinkedIn/ })).toHaveAttribute('href', /linkedin\.com/);
 });
@@ -43,7 +43,7 @@ test('switch language preserves the query and section and translates experience 
   await expect(page.getByRole('banner')).toHaveAttribute('data-active-section', 'experience');
   await expect(page.getByRole('heading', { name: 'Experiência.', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Projetos em destaque.' })).toBeVisible();
-  await expect(page.getByText('Projeto planejado', { exact: true })).toHaveCount(2);
+  await expect(page.getByText('Projeto planejado', { exact: true })).toHaveCount(1);
   await expect(page.locator('#experience').getByText('PostgreSQL', { exact: true })).toBeVisible();
   await expect(page.locator('#experience').getByText('MySQL', { exact: true })).toHaveCount(0);
   await page.getByRole('tab', { name: 'IA e automação', exact: true }).click();
@@ -59,23 +59,40 @@ test('Portuguese mobile layout avoids horizontal overflow', async ({ page }) => 
 });
 
 for (const locale of ['en', 'pt-BR']) {
-  test(`Billing System shows the demo and keeps the source link hidden in ${locale}`, async ({ page }) => {
+  test(`Billing System is project 02 with demo and source links in ${locale}`, async ({ page }) => {
     await page.goto(`/${locale}`);
     const pt = locale === 'pt-BR';
+    const projects = page.locator('#work .project');
+    await expect(projects).toHaveCount(3);
+    await expect(projects.locator('h3')).toHaveText(['Pet Scheduling.', 'Billing System.', 'Enterprise AI Copilot.']);
+    await expect(projects.locator('.project-heading > span')).toHaveText(['/ 01', '/ 02', '/ 03']);
+    await expect(page.getByText('Payment Processing Platform')).toHaveCount(0);
     const card = page.getByRole('article', { name: 'Billing System.', exact: true });
     await expect(card).toHaveCount(1);
     await expect(card.getByText(pt ? 'Demo · Em desenvolvimento' : 'Demo · In development', { exact: true })).toBeVisible();
-    await expect(card.getByRole('list', { name: 'Demo', exact: true }).getByRole('listitem')).toHaveText(['React', 'TypeScript']);
+    const features = card.locator('.feature-list li');
+    await expect(features).toHaveCount(3);
+    const arrow = await projects.first().locator('.feature-list li').first().evaluate(item => getComputedStyle(item, '::before').content);
+    expect(arrow).not.toBe('none');
+    for (const feature of await features.all()) {
+      await expect(feature).toBeVisible();
+      expect(await feature.evaluate(item => getComputedStyle(item, '::before').content)).toBe(arrow);
+    }
+    await expect(card.getByRole('list', { name: pt ? 'Demo pública' : 'Public demo' }).getByRole('listitem')).toHaveText(['React', 'TypeScript']);
     const backend = card.getByRole('list', { name: pt ? /Backend local/ : /Local backend/ });
-    await expect(backend.getByRole('listitem')).toHaveText(['Java 21', 'Spring Boot', 'PostgreSQL']);
+    await expect(backend.getByRole('listitem')).toHaveText(['Java 21', 'Spring Boot', 'PostgreSQL', 'Docker']);
     const image = card.getByRole('img', { name: pt ? /26,50/ : /26\.50/ });
     await image.scrollIntoViewIfNeeded();
     await expect.poll(() => image.evaluate(img => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
     const demo = card.getByRole('link', { name: pt ? 'Abrir demo' : 'Open demo', exact: true });
     await expect(demo).toBeVisible();
-    await expect(demo).toHaveAttribute('href', 'https://billing-system-demo-xi.vercel.app');
-    await expect(card.locator('a')).toHaveCount(1);
-    await expect(page.locator('a[href*="github.com/pdroAlves77/billing-system"]')).toHaveCount(0);
+    await expect(demo).toHaveClass('button');
+    await expect(demo).toHaveAttribute('href', 'https://billing-system-demo-xi.vercel.app/');
+    const source = card.getByRole('link', { name: pt ? 'Código-fonte' : 'Source code', exact: true });
+    await expect(source).toBeVisible();
+    await expect(source).toHaveAttribute('href', 'https://github.com/pdroAlves77/billing-system');
+    await expect(source).toHaveClass('text-link');
+    await expect(card.locator('a')).toHaveCount(2);
   });
 
   test(`header tracks scroll and anchor navigation in ${locale}`, async ({ page }) => {

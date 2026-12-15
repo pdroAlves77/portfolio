@@ -30,11 +30,11 @@ test('all technology marks resolve to a local asset or documented fallback', () 
 });
 
 test('selected projects have localized content, local visuals and honest stages', () => {
-  assert.deepEqual(projectDefinitions.map(p => p.slug), ['pet-scheduling', 'payment-processing', 'enterprise-ai-copilot', 'billing-system']);
-  assert.deepEqual(projectDefinitions.map(p => p.stage), ['mvp', 'planned', 'planned', 'demo']);
+  assert.deepEqual(projectDefinitions.map(p => p.slug), ['pet-scheduling', 'billing-system', 'enterprise-ai-copilot']);
+  assert.deepEqual(projectDefinitions.map(p => p.stage), ['mvp', 'demo', 'planned']);
   for (const locale of locales) {
     const projects = getProjects(locale);
-    assert.equal(projects.length, 4);
+    assert.equal(projects.length, 3);
     for (const project of projects) assert.ok(publicAssets.has(project.visual), project.visual);
     assert.ok(projects.filter(p => p.stage !== 'demo').every(p => /concept|conceito/i.test(p.visualLabel)));
     assert.ok(projects.filter(p => p.stage === 'planned').every(p => !p.repository));
@@ -43,13 +43,21 @@ test('selected projects have localized content, local visuals and honest stages'
 
 test('Billing System uses localized screenshots and keeps the demo separate from the local backend', () => {
   for (const locale of locales) {
-    const billing = getProjects(locale).find(project => project.slug === 'billing-system');
+    const billing = getProjects(locale)[1];
     const pt = locale === 'pt-BR';
+    assert.equal(billing.slug, 'billing-system');
+    assert.equal(billing.category, pt ? 'Backend / Sistemas financeiros' : 'Backend / Financial systems');
     assert.equal(billing.status, pt ? 'Demo · Em desenvolvimento' : 'Demo · In development');
     assert.deepEqual(billing.stack, ['React', 'TypeScript']);
-    assert.deepEqual(billing.localBackendStack, ['Java 21', 'Spring Boot', 'PostgreSQL']);
-    assert.equal(billing.demoUrl, 'https://billing-system-demo-xi.vercel.app');
-    assert.equal(billing.repository, undefined);
+    assert.deepEqual(billing.localBackendStack, ['Java 21', 'Spring Boot', 'PostgreSQL', 'Docker']);
+    assert.equal(billing.demoUrl, 'https://billing-system-demo-xi.vercel.app/');
+    assert.equal(billing.repository, 'https://github.com/pdroAlves77/billing-system');
+    assert.match(billing.description, pt ? /próximo passo.*sandbox do Asaas/ : /Next,.*Asaas sandbox/);
+    assert.equal(billing.features.length, 3);
+    assert.match(billing.features[0], pt ? /^API local:.*PostgreSQL/ : /^Local API:.*PostgreSQL/);
+    assert.match(billing.features[1], pt ? /^Demo pública:.*simuladas no navegador/ : /^Public demo:.*simulated charges in the browser/);
+    assert.match(billing.features[2], pt ? /^Próximo passo:.*webhook Pix.*duplicadas/ : /^Next:.*Pix.*webhook.*duplicate/);
+    assert.match(billing.visualLabel, pt ? /sem chamadas à API/ : /without API calls/);
     assert.equal(billing.visual, pt ? '/projects/billing-system-pt.png' : '/projects/billing-system.png');
     assert.match(billing.visualLabel, pt ? /captura/i : /screenshot/i);
     assert.ok(billing.visualAlt.includes(pt ? 'R$ 26,50' : 'BRL 26.50'));
@@ -64,7 +72,7 @@ test('locale catalogs have matching keys, labels and routes', () => {
   assert.equal(isLocale('pt-BR'), true);
   assert.equal(isLocale('es'), false);
   assert.equal(profileCopy.en.experience.contributions.length, profileCopy['pt-BR'].experience.contributions.length);
-  assert.equal(getProjects('pt-BR')[1].status, 'Projeto planejado');
+  assert.equal(getProjects('pt-BR')[2].status, 'Projeto planejado');
 });
 
 test('professional stack reflects the owner correction and separates environment exposure', () => {

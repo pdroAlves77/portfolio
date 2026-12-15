@@ -21,9 +21,6 @@ interface ProjectDefinition {
 }
 export type Project = Omit<ProjectDefinition, 'copy'> & ProjectCopy;
 
-// Enable only after the owner confirms the history cleanup and signed-out access.
-const billingSourceApproved = false;
-
 export const projectDefinitions: readonly ProjectDefinition[] = [
   {
     slug: 'pet-scheduling', stage: 'mvp', stack: ['JavaScript', 'HTML', 'CSS'],
@@ -44,20 +41,33 @@ export const projectDefinitions: readonly ProjectDefinition[] = [
     },
   },
   {
-    slug: 'payment-processing', stage: 'planned', stack: ['Java', 'Spring Boot', 'PostgreSQL', 'Docker'],
-    visual: '/projects/payment-processing.svg',
+    slug: 'billing-system', stage: 'demo', stack: ['React', 'TypeScript'],
+    localBackendStack: ['Java 21', 'Spring Boot', 'PostgreSQL', 'Docker'],
+    visual: '/projects/billing-system.png',
+    demoUrl: 'https://billing-system-demo-xi.vercel.app/',
+    repository: 'https://github.com/pdroAlves77/billing-system',
     copy: {
       en: {
-        title: 'Payment Processing Platform', category: 'Backend / Financial systems', status: 'Planned project',
-        description: 'If a payment request arrives twice, how do you make sure the customer is charged only once? The project uses Java, Spring Boot, and a simulated payment provider to test that scenario without moving real money.',
-        features: ['Payment lifecycle, ledger and transactional consistency', 'Idempotent requests, concurrent operations and failure recovery', 'Verified webhooks, reconciliation and automated integration tests'],
-        visualAlt: 'Illustrative architecture of a payment API, payment provider, ledger and webhook processing', visualLabel: 'Architecture concept · Planned capabilities',
+        title: 'Billing System', category: 'Backend / Financial systems', status: 'Demo · In development',
+        description: 'If a Pix payment notification arrives twice, how do you mark the charge as paid only once? The local API stores charges in PostgreSQL and simulates payments. Next, I’ll test that scenario in the Asaas sandbox.',
+        features: [
+          'Local API: due-date validation and PostgreSQL persistence.',
+          'Public demo: create and track simulated charges in the browser.',
+          'Next: confirm Pix payments via webhook and handle duplicate notifications.',
+        ],
+        visualAlt: 'One-time charge form and summary showing a simulated BRL 26.50 charge marked as pending.',
+        visualLabel: 'Demo screenshot · Simulation without API calls',
       },
       'pt-BR': {
-        title: 'Payment Processing Platform', category: 'Backend / Sistemas financeiros', status: 'Projeto planejado',
-        description: 'Se o mesmo pedido de pagamento chegar duas vezes, como garantir que o cliente só seja cobrado uma vez? A ideia é testar esse cenário com Java e Spring Boot, usando um provedor de pagamentos simulado, sem movimentar dinheiro real.',
-        features: ['Ciclo de pagamentos, livro-razão e consistência transacional', 'Requisições idempotentes, concorrência e recuperação de falhas', 'Webhooks verificados, conciliação e testes automatizados de integração'],
-        visualAlt: 'Arquitetura ilustrativa de uma API de pagamentos, provedor, livro-razão e webhooks', visualLabel: 'Conceito de arquitetura · Funcionalidades planejadas',
+        title: 'Billing System', category: 'Backend / Sistemas financeiros', status: 'Demo · Em desenvolvimento',
+        description: 'Se a confirmação de um Pix chegar duas vezes, como marcar a cobrança como paga uma vez só? Hoje, a API local salva cobranças no PostgreSQL e simula o pagamento. O próximo passo é testar esse cenário no sandbox do Asaas.',
+        features: [
+          'API local: validação de vencimento e persistência no PostgreSQL.',
+          'Demo pública: criação e acompanhamento de cobranças simuladas no navegador.',
+          'Próximo passo: confirmação via webhook Pix e tratamento de notificações duplicadas.',
+        ],
+        visualAlt: 'Formulário de cobrança avulsa e resumo de uma cobrança fictícia de R$ 26,50 com status pendente.',
+        visualLabel: 'Captura da demo · Simulação sem chamadas à API',
       },
     },
   },
@@ -76,27 +86,6 @@ export const projectDefinitions: readonly ProjectDefinition[] = [
         description: 'Assistente de IA para equipes operacionais. A ideia é consultar documentos internos e APIs, responder com fontes e ajudar em tarefas autorizadas.',
         features: ['Ingestão e recuperação de documentos com citações rastreáveis', 'Agentes que usam ferramentas, verificam permissões e pedem aprovação humana.', 'Integrações configuráveis por cliente, avaliação e rastreabilidade das execuções'],
         visualAlt: 'Arquitetura ilustrativa de um assistente de IA com recuperação de documentos, APIs e aprovação humana', visualLabel: 'Conceito de arquitetura · Funcionalidades planejadas',
-      },
-    },
-  },
-  {
-    slug: 'billing-system', stage: 'demo', stack: ['React', 'TypeScript'],
-    localBackendStack: ['Java 21', 'Spring Boot', 'PostgreSQL'],
-    visual: '/projects/billing-system.png',
-    demoUrl: 'https://billing-system-demo-xi.vercel.app',
-    repository: billingSourceApproved ? 'https://github.com/pdroAlves77/billing-system' : undefined,
-    copy: {
-      en: {
-        title: 'Billing System', category: 'Frontend / Billing', status: 'Demo · In development',
-        description: 'Create a charge, set a due date, and track its payment status. This demo stores data in your browser and doesn’t move real money. I’m working on backend persistence and plan to test Pix payment confirmations via webhooks in the Asaas sandbox before integrating live payments.',
-        visualAlt: 'One-time charge form and summary showing a simulated BRL 26.50 charge marked as pending.',
-        visualLabel: 'Demo screenshot · Simulated charge',
-      },
-      'pt-BR': {
-        title: 'Billing System', category: 'Frontend / Cobranças', status: 'Demo · Em desenvolvimento',
-        description: 'Crie uma cobrança, escolha o vencimento e acompanhe o status do pagamento. Nesta demo, os dados ficam no navegador e nenhum dinheiro é movimentado. Estou trabalhando na persistência pelo backend e quero testar a confirmação de Pix por webhook no sandbox do Asaas antes de integrar pagamentos reais.',
-        visualAlt: 'Formulário de cobrança avulsa e resumo de uma cobrança fictícia de R$ 26,50 com status pendente.',
-        visualLabel: 'Captura da demo · Cobrança fictícia',
       },
     },
   },

@@ -24,10 +24,12 @@ export function ProjectCard({ project, index, locale }: { project: Project; inde
       </figure>
       <div className="project-copy"><p className="project-status">{project.status}</p><p>{project.description}</p>
         {project.features && <ul className="feature-list">{project.features.map(feature => <li key={feature}>{feature}</li>)}</ul>}
-        <ProjectStack technologies={project.stack} label={project.demoUrl ? t.demoStack : t.projectStack} showLabel={!!project.demoUrl} />
         {project.localBackendStack && <ProjectStack technologies={project.localBackendStack} label={t.localBackend} showLabel />}
-        {project.demoUrl && <ExternalLink href={project.demoUrl} className="button">{t.openDemo}</ExternalLink>}
-        {project.repository && <ExternalLink href={project.repository}>{t.source}</ExternalLink>}
+        <ProjectStack technologies={project.stack} label={project.demoUrl ? t.demoStack : t.projectStack} showLabel={!!project.demoUrl} />
+        {(project.demoUrl || project.repository) && <div className="project-actions">
+          {project.demoUrl && <ExternalLink href={project.demoUrl} className="button">{t.openDemo}</ExternalLink>}
+          {project.repository && <ExternalLink href={project.repository}>{t.source}</ExternalLink>}
+        </div>}
       </div>
     </div>
   </article>;

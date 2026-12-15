@@ -4,7 +4,9 @@
 
 My software engineering portfolio, built with Next.js, React, and TypeScript. It covers the work I do on interfaces for reviewing and editing data, the projects I can show, and what I’m building next.
 
-Mundo Pet is a working appointment prototype that stores bookings in the same browser. The payments platform and the AI project are concepts; their images are illustrations, not screenshots from working products.
+Mundo Pet is a working appointment prototype that stores bookings in the same browser. Enterprise AI Copilot is a planned project shown with a concept illustration.
+
+Billing System’s local Spring Boot API runs on Java 21. Docker Compose starts PostgreSQL for the API. The public React and TypeScript demo runs independently of both. It saves mock charges in the browser and simulates payments without moving real money. The next step is to test duplicate Pix webhook notifications in the Asaas sandbox.
 
 ## Run locally
 
