@@ -52,11 +52,13 @@ test('Billing System uses localized screenshots and keeps the demo separate from
     assert.deepEqual(billing.localBackendStack, ['Java 21', 'Spring Boot', 'PostgreSQL', 'Docker']);
     assert.equal(billing.demoUrl, 'https://billing-system-demo-xi.vercel.app/');
     assert.equal(billing.repository, 'https://github.com/pdroAlves77/billing-system');
-    assert.match(billing.description, pt ? /próximo passo.*sandbox do Asaas/ : /Next,.*Asaas sandbox/);
+    assert.match(billing.description, pt ? /API local.*PostgreSQL.*simula a confirmação/ : /local API.*PostgreSQL.*simulates payment confirmation/);
+    assert.doesNotMatch(billing.description, /Pix|\?/i);
     assert.equal(billing.features.length, 3);
-    assert.match(billing.features[0], pt ? /^API local:.*PostgreSQL/ : /^Local API:.*PostgreSQL/);
+    assert.match(billing.features[0], pt ? /^API local:.*vencimento/ : /^Local API:.*due date/);
     assert.match(billing.features[1], pt ? /^Demo pública:.*simuladas no navegador/ : /^Public demo:.*simulated charges in the browser/);
-    assert.match(billing.features[2], pt ? /^Próximo passo:.*webhook Pix.*duplicadas/ : /^Next:.*Pix.*webhook.*duplicate/);
+    assert.match(billing.features[2], pt ? /^Próximo passo:.*Pix.*webhook.*sandbox do Asaas.*duplicadas/ : /^Next:.*Pix.*webhook.*Asaas sandbox.*duplicate/);
+    assert.equal([billing.description, ...billing.features].join(' ').match(/Asaas/g)?.length, 1);
     assert.match(billing.visualLabel, pt ? /sem chamadas à API/ : /without API calls/);
     assert.equal(billing.visual, pt ? '/projects/billing-system-pt.png' : '/projects/billing-system.png');
     assert.match(billing.visualLabel, pt ? /captura/i : /screenshot/i);

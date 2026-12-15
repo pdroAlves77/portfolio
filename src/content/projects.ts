@@ -49,22 +49,22 @@ export const projectDefinitions: readonly ProjectDefinition[] = [
     copy: {
       en: {
         title: 'Billing System', category: 'Backend / Financial systems', status: 'Demo · In development',
-        description: 'If a Pix payment notification arrives twice, how do you mark the charge as paid only once? The local API stores charges in PostgreSQL and simulates payments. Next, I’ll test that scenario in the Asaas sandbox.',
+        description: 'The local API saves charges in PostgreSQL and simulates payment confirmation.',
         features: [
-          'Local API: due-date validation and PostgreSQL persistence.',
+          'Local API: validates the due date for each charge.',
           'Public demo: create and track simulated charges in the browser.',
-          'Next: confirm Pix payments via webhook and handle duplicate notifications.',
+          'Next: test Pix payment webhooks in the Asaas sandbox, including duplicate notifications.',
         ],
         visualAlt: 'One-time charge form and summary showing a simulated BRL 26.50 charge marked as pending.',
         visualLabel: 'Demo screenshot · Simulation without API calls',
       },
       'pt-BR': {
         title: 'Billing System', category: 'Backend / Sistemas financeiros', status: 'Demo · Em desenvolvimento',
-        description: 'Se a confirmação de um Pix chegar duas vezes, como marcar a cobrança como paga uma vez só? Hoje, a API local salva cobranças no PostgreSQL e simula o pagamento. O próximo passo é testar esse cenário no sandbox do Asaas.',
+        description: 'A API local salva cobranças no PostgreSQL e simula a confirmação do pagamento.',
         features: [
-          'API local: validação de vencimento e persistência no PostgreSQL.',
+          'API local: valida a data de vencimento de cada cobrança.',
           'Demo pública: criação e acompanhamento de cobranças simuladas no navegador.',
-          'Próximo passo: confirmação via webhook Pix e tratamento de notificações duplicadas.',
+          'Próximo passo: testar a confirmação de Pix via webhook no sandbox do Asaas, inclusive com notificações duplicadas.',
         ],
         visualAlt: 'Formulário de cobrança avulsa e resumo de uma cobrança fictícia de R$ 26,50 com status pendente.',
         visualLabel: 'Captura da demo · Simulação sem chamadas à API',

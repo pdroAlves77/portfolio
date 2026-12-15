@@ -73,6 +73,12 @@ h1, h2, h3 { line-height: 1.02; color: var(--ink); font-weight: 800; }
 .project-visual img { width: 100%; height: auto; filter: drop-shadow(0 12px 18px #00000018); }
 .project-visual figcaption { font: 600 10px/1.4 var(--mono); text-transform: uppercase; color: #353535; margin-top: 13px; }
 .project-visual-dark figcaption { color: #fff; }
+.project:has(#project-billing-system) .project-grid {
+  align-items: start;
+  .project-visual { padding: 0; background: transparent; }
+  .project-visual img { border: clamp(5px, .7vw, 8px) solid #202020; filter: none; }
+  .project-visual figcaption { margin-top: 8px; color: var(--muted); font-weight: 500; text-transform: none; }
+}
 .project-copy > p { color: var(--text); line-height: 1.65; }
 .project-copy .project-status { font: 600 11px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 10px; color: var(--ink); }
 .project-stack-label { margin-top: 18px; }

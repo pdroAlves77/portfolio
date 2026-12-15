@@ -84,6 +84,13 @@ for (const locale of ['en', 'pt-BR']) {
     const image = card.getByRole('img', { name: pt ? /26,50/ : /26\.50/ });
     await image.scrollIntoViewIfNeeded();
     await expect.poll(() => image.evaluate(img => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+    const layout = await card.evaluate(article => {
+      const figure = article.querySelector('figure')!.getBoundingClientRect();
+      const copy = article.querySelector('.project-copy')!.getBoundingClientRect();
+      return { stacked: figure.bottom <= copy.top, topGap: Math.abs(figure.top - copy.top) };
+    });
+    if (page.viewportSize()!.width <= 760) expect(layout.stacked).toBe(true);
+    else expect(layout.topGap).toBeLessThan(1);
     const demo = card.getByRole('link', { name: pt ? 'Abrir demo' : 'Open demo', exact: true });
     await expect(demo).toBeVisible();
     await expect(demo).toHaveClass('button');
